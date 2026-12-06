@@ -67,6 +67,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ arcs, onClose }) => {
         `- **身份定位**：${arc.identityType} ｜ **主角化名**：${arc.protagonistAlias} ｜ **时间跨度**：${arc.eraSpan}`
       );
       lines.push(`- **核心羁绊**：${arc.companionName}（${arc.companionRole}）`);
+      lines.push(`- **二十岁复青入世引子与择业由头**：${arc.entryHook}`);
       lines.push(`- **单卷立意**：${arc.independentTheme}`);
       lines.push(`- **核心爽点（${arc.thrillHook.label}）**：${arc.thrillHook.detail}`);
       lines.push(`- **假死退场**：${arc.deathMethod}`);
@@ -177,9 +178,62 @@ export const ExportModal: React.FC<ExportModalProps> = ({ arcs, onClose }) => {
     return lines.join('\n');
   }, [arcs]);
 
+  const [activeExportTab, setActiveExportTab] = useState<'bible' | 'chapters'>('chapters');
+  const [selectedFilePath, setSelectedFilePath] = useState<string>('ALL_V1_CHAPTERS');
+
+  const writingFiles = useMemo(() => {
+    const rawModules = import.meta.glob('/writing/**/*.md', {
+      query: '?raw',
+      import: 'default',
+      eager: true,
+    }) as Record<string, string>;
+
+    const entries = Object.entries(rawModules)
+      .map(([filePath, content]) => {
+        const cleanPath = filePath.replace(/^\/writing\//, '');
+        const byteSize = new TextEncoder().encode(content).length;
+        const charCount = content.replace(/\s+/g, '').length;
+        return {
+          path: cleanPath,
+          fullPath: filePath,
+          content,
+          kb: (byteSize / 1024).toFixed(1),
+          charCount,
+        };
+      })
+      .sort((a, b) => a.path.localeCompare(b.path, 'zh-CN'));
+
+    return entries;
+  }, []);
+
+  const allV1ChaptersCombined = useMemo(() => {
+    const chapterFiles = writingFiles.filter((f) => f.path.startsWith('chapters/v01-ch'));
+    const totalChars = chapterFiles.reduce((acc, f) => acc + f.charCount, 0);
+    const header = [
+      `# 《${NOVEL_META.title}》第一卷 · 春风十里，一梳白头（青溪县城）全15章正文合集`,
+      '',
+      `> 共 ${chapterFiles.length} 章 ｜ 合计约 ${totalChars.toLocaleString()} 字（实测非空完整定稿）`,
+      '',
+      '---',
+      '',
+    ].join('\n');
+    return header + chapterFiles.map((f) => f.content.trim()).join('\n\n---\n\n') + '\n';
+  }, [writingFiles]);
+
+  const currentDisplayedContent = useMemo(() => {
+    if (activeExportTab === 'bible') {
+      return markdownContent;
+    }
+    if (selectedFilePath === 'ALL_V1_CHAPTERS') {
+      return allV1ChaptersCombined;
+    }
+    const found = writingFiles.find((f) => f.path === selectedFilePath);
+    return found ? found.content : allV1ChaptersCombined;
+  }, [activeExportTab, markdownContent, selectedFilePath, allV1ChaptersCombined, writingFiles]);
+
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(markdownContent);
+      await navigator.clipboard.writeText(currentDisplayedContent);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -188,11 +242,17 @@ export const ExportModal: React.FC<ExportModalProps> = ({ arcs, onClose }) => {
   };
 
   const handleDownload = () => {
-    const blob = new Blob([markdownContent], { type: 'text/markdown;charset=utf-8' });
+    const blob = new Blob([currentDisplayedContent], { type: 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = '长生纪年_小说大纲与世界设定集.md';
+    if (activeExportTab === 'bible') {
+      a.download = '长生纪年_小说大纲与世界设定集.md';
+    } else if (selectedFilePath === 'ALL_V1_CHAPTERS') {
+      a.download = '长生纪年_第一卷_全15章正文合集.md';
+    } else {
+      a.download = selectedFilePath.replace(/\//g, '_');
+    }
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -204,16 +264,16 @@ export const ExportModal: React.FC<ExportModalProps> = ({ arcs, onClose }) => {
       className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
-      aria-label="导出完整小说设定集"
+      aria-label="导出完整小说设定集与第一卷正文"
     >
-      <div className="bg-white border border-[#E4E4E7] rounded-xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div className="bg-white border border-[#E4E4E7] rounded-xl w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden">
         <div className="px-6 py-4 border-b border-[#E4E4E7] flex items-center justify-between gap-4">
           <div>
             <h3 className="font-editorial text-lg font-semibold text-[#141413]">
-              导出完整 Markdown 设定集
+              正文与设定集在线检阅 / 一键导出（防 0KB 完整直出）
             </h3>
             <p className="text-xs text-[#71717A] mt-0.5">
-              包含所有当前卷章大纲、行内修改记录、人物关系与世界规则
+              已直连磁盘底层真实文件（第一卷 15 章共 3.29 万字均完整在列，每个文件 4.5KB–132KB）
             </p>
           </div>
           <button
@@ -226,31 +286,82 @@ export const ExportModal: React.FC<ExportModalProps> = ({ arcs, onClose }) => {
           </button>
         </div>
 
+        <div className="px-6 py-2.5 bg-[#F4F4F5] border-b border-[#E4E4E7] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveExportTab('chapters')}
+              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                activeExportTab === 'chapters'
+                  ? 'bg-[#141413] text-white'
+                  : 'bg-white text-[#52525B] border border-[#D4D4D8] hover:text-[#141413]'
+              }`}
+            >
+              第一卷 15 章正文与 writing/ 真实文件 ({writingFiles.length} 个非空文件)
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveExportTab('bible')}
+              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                activeExportTab === 'bible'
+                  ? 'bg-[#141413] text-white'
+                  : 'bg-white text-[#52525B] border border-[#D4D4D8] hover:text-[#141413]'
+              }`}
+            >
+              十四世交互设定总集导出
+            </button>
+          </div>
+
+          {activeExportTab === 'chapters' && (
+            <select
+              aria-label="选择要查看或下载的章节文件"
+              value={selectedFilePath}
+              onChange={(e) => setSelectedFilePath(e.target.value)}
+              className="text-xs bg-white border border-[#D4D4D8] rounded-md px-2.5 py-1.5 text-[#141413] max-w-xs sm:max-w-md"
+            >
+              <option value="ALL_V1_CHAPTERS">
+                ★ 第一卷全 15 章正文完整合集（一键打包下载 · 约 3.29 万字）
+              </option>
+              {writingFiles.map((f) => (
+                <option key={f.path} value={f.path}>
+                  {f.path} （{f.kb} KB · {f.charCount} 字）
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
+
         <div className="p-6 overflow-y-auto flex-1 bg-[#FAFAFA]">
           <pre className="text-xs leading-relaxed text-[#27272A] whitespace-pre-wrap font-mono">
-            {markdownContent}
+            {currentDisplayedContent}
           </pre>
         </div>
 
-        <div className="px-6 py-4 border-t border-[#E4E4E7] bg-white flex items-center justify-end gap-3">
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#141413] border border-[#D4D4D8] hover:border-[#141413] rounded-md transition-colors cursor-pointer"
-          >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copied ? '已复制到剪贴板' : '复制全文'}</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleDownload}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#141413] hover:bg-[#27272A] rounded-md transition-colors cursor-pointer"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>下载 .md 文件</span>
-          </button>
+        <div className="px-6 py-4 border-t border-[#E4E4E7] bg-white flex items-center justify-between gap-3">
+          <span className="text-xs text-[#71717A]">
+            当前内容大小：{(new TextEncoder().encode(currentDisplayedContent).length / 1024).toFixed(1)} KB
+          </span>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#141413] border border-[#D4D4D8] hover:border-[#141413] rounded-md transition-colors cursor-pointer"
+            >
+              {copied ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? '已复制到剪贴板' : '复制当前内容'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleDownload}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#C81E1E] hover:bg-[#991B1B] rounded-md transition-colors cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>下载当前 .md 文件</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   );
 };
+

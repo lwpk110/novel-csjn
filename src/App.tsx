@@ -15,7 +15,7 @@ import { ExportModal } from './components/ExportModal';
 
 type TabKey = 'overview' | 'outline' | 'graph' | 'map' | 'world';
 
-const STORAGE_KEY = 'longevity_chronicles_arcs_v9';
+const STORAGE_KEY = 'longevity_chronicles_arcs_v10';
 
 const NAV_ITEMS: { key: TabKey; label: string }[] = [
   { key: 'overview', label: '主题与循环' },
@@ -37,7 +37,11 @@ export default function App() {
           parsed.length > 0 &&
           parsed.every(
             (item) =>
-              item.clueWedge && item.costBalance && item.thrillHook && item.soulSetting
+              item.entryHook &&
+              item.clueWedge &&
+              item.costBalance &&
+              item.thrillHook &&
+              item.soulSetting
           )
         ) {
           return parsed;

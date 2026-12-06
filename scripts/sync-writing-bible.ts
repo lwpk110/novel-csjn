@@ -108,6 +108,7 @@ for (const arc of INITIAL_ARCS) {
   arcsLines.push(`- **光影板块**：${arc.sectorLabel}（\`${arc.mapSector}\`）`);
   arcsLines.push(`- **主角化名与身份**：${arc.protagonistAlias}（${arc.identityType}）｜时间跨度：${arc.eraSpan}`);
   arcsLines.push(`- **核心同行者**：${arc.companionName}（${arc.companionRole}）`);
+  arcsLines.push(`- **二十岁复青入世引子与择业由头**：${arc.entryHook}`);
   arcsLines.push(`- **独立主题**：${arc.independentTheme}`);
   arcsLines.push(`- **一句话梗概**：${arc.logline}`);
   arcsLines.push(`- **爽点钩子**：[${arc.thrillHook.label}] ${arc.thrillHook.detail}`);

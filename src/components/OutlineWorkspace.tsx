@@ -67,6 +67,7 @@ export const OutlineWorkspace: React.FC<OutlineWorkspaceProps> = ({
     identityType: '异域游历 · 师徒同行',
     protagonistAlias: '',
     companionName: '',
+    entryHook: '',
     independentTheme: '',
     deathMethod: '',
     lifespanYears: 200,
@@ -180,9 +181,12 @@ export const OutlineWorkspace: React.FC<OutlineWorkspaceProps> = ({
       independentTheme:
         newArcForm.independentTheme.trim() ||
         '独立完整的异世人生篇章，不依赖前文即可成戏。',
+      entryHook:
+        newArcForm.entryHook.trim() ||
+        '【二十岁复青引子】上一世圆满结算后重返二十岁青年真容；【上世单世惩罚延续】仅承接紧邻上一世的生理反噬（本世圆满结算后即100%清零）；【择业由头】顺着单世残障限制与往世手艺切入当世行当。',
       logline:
         newArcForm.independentTheme.trim() ||
-        '主角以全新身份坠入此界，陪伴核心对象走完一世后假死脱身。',
+        '主角以二十岁青年之姿坠入此界，陪伴核心对象走完一世后假死脱身。',
       deathMethod:
         newArcForm.deathMethod.trim() || '功成身退之际借机假死老去，悄然换界。',
       thrillHook: {
@@ -260,6 +264,7 @@ export const OutlineWorkspace: React.FC<OutlineWorkspaceProps> = ({
       identityType: '异域游历 · 师徒同行',
       protagonistAlias: '',
       companionName: '',
+      entryHook: '',
       independentTheme: '',
       deathMethod: '',
       lifespanYears: 200,
@@ -421,6 +426,21 @@ export const OutlineWorkspace: React.FC<OutlineWorkspaceProps> = ({
                 <p className="text-[15px] leading-[1.8] text-[#27272A]">
                   {activeArc.logline}
                 </p>
+
+                <div className="p-4 rounded-lg bg-[#FAFAFA] border border-[#E4E4E7] space-y-1.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="text-xs font-medium text-[#C81E1E]">
+                      二十岁复青入世引子与择业由头
+                    </span>
+                    <span className="text-xs text-[#71717A]">
+                      承接紧邻上世单世惩罚 · 隔世结算即清零
+                    </span>
+                  </div>
+                  <p className="text-sm leading-relaxed text-[#27272A]">
+                    {activeArc.entryHook}
+                  </p>
+                </div>
+
                 <div className="pt-4 border-t border-[#E4E4E7]">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <span className="text-xs font-medium text-[#C81E1E]">

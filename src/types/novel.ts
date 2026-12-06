@@ -164,6 +164,7 @@ export interface StoryArc {
   companionRole: string;
   imageUrl: string;
   independentTheme: string;
+  entryHook: string;
   logline: string;
   deathMethod: string;
   thrillHook: ThrillHook;
