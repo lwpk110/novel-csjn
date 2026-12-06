@@ -28,7 +28,7 @@
 
 | Shot ID | 时间轴 | 景别 / 机位 | 运镜 | 参考资产 | 图生视频 Prompt（动作与光影） | 台词 / 音效 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `S01` | `00:00–00:03 (3s)` | 俯拍特写 | 急推 | `bible/README.md` | Heavy rain splashing on muddy tomb stone, jagged lightning flash revealing a cracked dark iron phone screen lighting up with a faint green battery icon | 暴雨雷鸣 + 一声清脆「叮」 |
+| `S01` | `00:00–00:03 (3s)` | 俯拍特写 | 急推 | `bible/README.md` | Heavy rain splashing on muddy tomb stone, jagged lightning flash revealing a cracked dark iron phone screen lighting up with a glowing green full-battery icon and briefly flashing a dim warm oil-lamp photo of a woman mending clothes from behind | 暴雨雷鸣 + 一声清脆「叮」 |
 | `S02` | `00:03–00:07 (4s)` | 中近景 | 固定微晃 | `沈青崖/定妆照-v1.jpg` | Cypress coffin lid sliding open smoothly along dovetail wooden grooves without nails, young carpenter sitting up shivering with wood shavings on hair | 「咔哒」木槽滑动声；沈青崖：「阿嚏！手艺没退步。」 |
 | `S03` | `00:07–00:11 (4s)` | 近景 | 缓推 | `苏晚晴/定妆照-v1.jpg` | Frail young woman curled against snowy wall corner at night, pressing worn cloth over mouth to suppress cough, snow drifting past lattice light | 压抑闷咳声 + 寒风呼啸 |
 ```

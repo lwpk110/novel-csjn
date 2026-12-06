@@ -6,13 +6,13 @@
 
 ## 一、角色设定摘要
 
-- **所属板块 / 纪元**：第一纪 · 常昼常夜板块 · 青溪县城（`county`）
-- **人物身份**：携带碎屏死机旧手机（万古黑砖）穿越而来的前世古建木工，顶替青溪巷尾老木匠远房学徒外乡白籍；第一世入世年龄从 **25 岁青年**起，随后按凡尘法则逐年添纹白发，至永熙三十二年假死破棺后复归 25 岁青年容颜。
+- **所属板块 / 纪元**：第一纪 · 常昼常夜板块 · 青溪县城（`county`）｜**时间跨度**：大安十三年 — 永熙四十四年（49 载，`12 : 1 : 2` 短剧黄金结构：前 12 章 20–25 岁黄金青春期、第 13 章中年快切、第 14–15 章暮年催泪与棺中复青）
+- **人物身份**：携带碎屏死机旧手机（万古黑砖）穿越而来的前世古建木工，顶替青溪巷尾老木匠远房学徒外乡白籍；第一世以 **20 岁清朗青年**入世，**20–25 岁迎来青溪机关堂创业期**（公堂翻案、茶楼掀缇骑、暴雨立三十六根锁龙桩、子母千斤闸全歼三百死士并于 25 岁正式创立「青崖机关堂」），随后按凡尘法则逐年添纹白发至 69 岁，永熙四十四年假死破棺完成结算后**重返 20 岁青年真容**踏入第二世大景皇朝。
 - **核心特征与随身信物**：
   - **木匠手艺**：善用无钉燕尾暗榫（活棺、青桥救险、长街千斤锁机关），常用木工凿、刨子、大木槌与**鲁班尺**。
-  - **「平安」枣木墨斗**：`ch006` 苏晚晴攒钱定制赠予的定情手艺信物，背面刻有「三弯一折平安结」，`ch014` 退场时与鲁班尺融合为「鲁班残尺」。
-  - **右腕「红尘初印」暗疤**：`ch010` 长街千斤锁护民一战，右腕断筋合拢后皮肤深处烙下半寸长的淡朱色暗疤，成为跨十四世不可磨灭的身体印记。
-  - **后期印记提示**：`ch012` 燃寿 10 年偷拍油灯补衣背影后，右耳后隐现一缕微霜银丝（青年期前期可不显，中后期特写须保留）。
+  - **「平安」枣木墨斗**：`ch009` 苏晚晴攒钱定制赠予的定情手艺信物，背面刻有「三弯一折平安结」并以红墨线系紧双腕，`ch015` 退场时与鲁班尺融合为「鲁班残尺」。
+  - **右腕「红尘初印」暗疤与「腕震微咳残损」单世延续惩罚**：`ch010` 强拉三千斤铁木母闸护民一战，右腕断筋合拢后皮肤深处烙下半寸长的淡朱色「红尘初印」暗疤（跨十四世永久保留）。同时，`ch004` 试毒与 `ch010` 强拉母闸落下的「**腕震微咳残损**」作为**单世延续惩罚仅延续至第二世大景皇朝**（隔世结算即 100% 清零痊愈），配合第一世熟读的岳父《河工算略》，顺理成章令 20 岁复青的他弃木从文考取大景寒门探花郎；而写字末尾一捺微颤 0.5 毫米的肌肉记忆则随魂永久保留。
+  - **后期印记与黑砖留影**：`ch014` 暮年燃寿 10 年激活黑砖 1% 微电偷拍苏晚晴油灯补衣背影照后，右耳后隐现一缕微霜银丝（青年期前期可不显，中后期特写须保留）；该底片在 `ch001` 荒坟冷开场中随黑砖亮起幽绿满电图标一闪而逝。
 - **性格关键词**：温润克制、市井狡黠、嘴硬心软、重情护短、绝不搞龙傲天碾压。
 
 ---
@@ -23,7 +23,7 @@
 
 - **文件**：[定妆照-v1.jpg](./定妆照-v1.jpg)（`1500×2000`，`3:4` 竖构图，已完成右下角平台水印清理且保持人物、木簪、鲁班尺与腰悬墨斗完整）
 - **画面评估（已达标项）**：
-  - **年龄与气质**：25 岁清朗青年匠人面相，剑眉俊朗而神色沉稳克制，微带风霜尘灰，兼具木匠的实干感与文雅底色。
+  - **年龄与气质**：20 岁入世至 25 岁创业期清朗青年匠人面相（全书复青基准锚定 20 岁），剑眉俊朗而神色沉稳克制，微带风霜尘灰，兼具木匠的实干感与文雅底色。
   - **服化道**：头顶粗木簪束半髻，灰青粗布交领短褐外罩深棕粗布无袖坎肩，缝线粗糙自然、微有木屑尘迹。
   - **核心细节还原**：
     - **右腕暗疤**：右手前臂外侧清晰可见一道淡朱红「红尘初印」细长暗疤（适用于 `ch010` 之后或作为全剧总角色定妆标识）。
@@ -58,7 +58,7 @@
 
 ### 正向 Prompt（v2 修复版参考）
 ```text
-Cinematic historical Chinese realism, 9:16 vertical portrait, 25-year-old young Chinese carpenter man (Shen Qingya) standing in a dim traditional wooden carpentry workshop on a snowy night. Handsome calm face with slight dust smudge, dark hair tied in a topknot secured with a simple rustic wooden hairpin, stray wisps around temples. Wearing faded slate-grey coarse linen cross-collar tunic with hand-stitched seams over a worn dark brown sleeveless vest, cloth waist sash. Holding a wooden chisel in right hand and ONLY ONE wooden traditional Luban ruler in left hand (nothing else tucked in waist except one round dark jujube-wood carpenter inkpot/modou hanging from his belt). Faint pale cinnabar scar mark on right outer forearm. Behind him: rustic timber beams, wooden tools hanging on shadow-filled wall, traditional wooden lattice window with falling snow outside, one warm flickering candle on the right workbench beside fresh wood shavings and carved joinery pieces. Moody warm-versus-cold chiaroscuro lighting, film grain, 35mm lens, shallow depth of field, no text, no watermark.
+Cinematic historical Chinese realism, 9:16 vertical portrait, 20-year-old young Chinese carpenter man (Shen Qingya) standing in a dim traditional wooden carpentry workshop on a snowy night. Handsome calm face with slight dust smudge, dark hair tied in a topknot secured with a simple rustic wooden hairpin, stray wisps around temples. Wearing faded slate-grey coarse linen cross-collar tunic with hand-stitched seams over a worn dark brown sleeveless vest, cloth waist sash. Holding a wooden chisel in right hand and ONLY ONE wooden traditional Luban ruler in left hand (nothing else tucked in waist except one round dark jujube-wood carpenter inkpot/modou hanging from his belt). Faint pale cinnabar scar mark on right outer forearm. Behind him: rustic timber beams, wooden tools hanging on shadow-filled wall, traditional wooden lattice window with falling snow outside, one warm flickering candle on the right workbench beside fresh wood shavings and carved joinery pieces. Moody warm-versus-cold chiaroscuro lighting, film grain, 35mm lens, shallow depth of field, no text, no watermark.
 ```
 
 ### 负向 Prompt
