@@ -6,3 +6,12 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Short-drama large audio/video binaries (keep README.md, *.md, *.json, and character portraits tracked)
+short-drama/exports/**/*.mp4
+short-drama/exports/**/*.mov
+short-drama/exports/**/*.mkv
+short-drama/exports/**/*.wav
+short-drama/exports/**/*.mp3
+short-drama/exports/**/*.aac
+short-drama/exports/**/*.flac
